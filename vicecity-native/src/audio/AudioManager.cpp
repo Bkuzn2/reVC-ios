@@ -11,14 +11,6 @@
 #include "Camera.h"
 #include "World.h"
 #include "ZoneCull.h"
-#include "debugmenu.h"
-
-#ifdef DEBUGMENU
-SETTWEAKPATH("Audio");
-TWEAKBOOLN(AudioManager.m_bIsSurround, "Surround/Reverb");
-TWEAKBOOLN(AudioManager.m_bDoubleVolume, "Double volume");
-TWEAKBOOLN(AudioManager.m_bDynamicAcousticModelingStatus, "Dynamic Acoustic Modeling Status");
-#endif
 
 cAudioManager AudioManager;
 

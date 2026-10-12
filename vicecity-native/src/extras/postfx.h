@@ -1,5 +1,4 @@
-#ifndef __GTA_POSTFX_H__
-#define __GTA_POSTFX_H__
+#pragma once
 
 #ifdef EXTENDED_COLOURFILTER
 
@@ -45,5 +44,3 @@ public:
 };
 
 #endif
-
-#endif // __GTA_POSTFX_H__

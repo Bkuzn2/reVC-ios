@@ -342,7 +342,11 @@ ReadTweakValueTable(char *fp, InterpolatedValue &interp)
  */
 
 int32 VehiclePipeSwitch = VEHICLEPIPE_MATFX;
+ #ifdef ANDROID
+float VehicleShininess = ANDROID_DEFAULT_VEHICLE_SHININESS;
+ #else
 float VehicleShininess = 1.0f;
+ #endif
 float VehicleSpecularity = 1.0f;
 InterpolatedFloat Fresnel(0.4f);
 InterpolatedFloat Power(18.0f);
@@ -370,7 +374,11 @@ AttachVehiclePipe(rw::Clump *clump)
  */
 
 bool LightmapEnable;
+#ifdef ANDROID
+float LightmapMult = ANDROID_DEFAULT_LIGHTMAP_MULT;
+#else
 float LightmapMult = 1.0f;
+#endif
 InterpolatedFloat WorldLightmapBlend(1.0f);
 rw::ObjPipeline *worldPipe;
 
@@ -395,7 +403,11 @@ AttachWorldPipe(rw::Clump *clump)
  */
 
 bool GlossEnable;
+#ifdef ANDROID
+float GlossMult = ANDROID_DEFAULT_GLOSS_MULT;
+#else
 float GlossMult = 1.0f;
+#endif
 rw::ObjPipeline *glossPipe;
 
 rw::Texture*
@@ -434,7 +446,11 @@ AttachGlossPipe(rw::Clump *clump)
  */
 
 bool RimlightEnable;
+#ifdef ANDROID
+float RimlightMult = ANDROID_DEFAULT_RIMLIGHT_MULT;
+#else
 float RimlightMult = 1.0f;
+#endif
 InterpolatedColor RampStart(Color(0.0f, 0.0f, 0.0f, 1.0f));
 InterpolatedColor RampEnd(Color(1.0f, 1.0f, 1.0f, 1.0f));
 InterpolatedFloat Offset(0.5f);

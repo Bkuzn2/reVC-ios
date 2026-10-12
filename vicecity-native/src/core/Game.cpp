@@ -84,7 +84,6 @@
 #include "ZoneCull.h"
 #include "Zones.h"
 #include "Occlusion.h"
-#include "debugmenu.h"
 #include "Ropes.h"
 #include "WindModifiers.h"
 #include "WaterCreatures.h"
@@ -836,9 +835,6 @@ void CGame::Process(void)
 	CPad::UpdatePads();
 #ifdef USE_CUSTOM_ALLOCATOR
 	ProcessTidyUpMemory();
-#endif
-#ifdef DEBUGMENU
-	DebugMenuProcess();
 #endif
 	CCutsceneMgr::Update();
 

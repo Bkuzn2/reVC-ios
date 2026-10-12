@@ -86,8 +86,6 @@
 		C17C32901F43351D559162F7 /* gl3raster.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E25BADD6067F721D050A9FFA /* gl3raster.cpp */; };
 		C4F8CCDE0556E03A1CF0BB75 /* hanim.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E5FFD306C8C79C3C7CC4D502 /* hanim.cpp */; };
 		CB53A9F185F2EE41B8BB753B /* geoplg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEFF128006E8671B4C412771 /* geoplg.cpp */; };
-		CE2C703B306843D700C93E42 /* imgui_integration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2C7039306843D700C93E42 /* imgui_integration.cpp */; };
-		CE2C70413068593C00C93E42 /* JsonParser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2C703F3068593C00C93E42 /* JsonParser.cpp */; };
 		CE2EB1633031D906003E1F24 /* layer3.c in Sources */ = {isa = PBXBuildFile; fileRef = 7A6F57B4680EDFA731C20707 /* layer3.c */; };
 		CE2EB1683031F22E003E1F24 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE2EB1673031F22E003E1F24 /* UniformTypeIdentifiers.framework */; };
 		CE2EB7853032A467003E1F24 /* ObjectData.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB51D3032A465003E1F24 /* ObjectData.cpp */; };
@@ -214,55 +212,13 @@
 		CE2EB8013032A468003E1F24 /* Quaternion.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6223032A465003E1F24 /* Quaternion.cpp */; };
 		CE2EB8023032A468003E1F24 /* VuVector.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6243032A465003E1F24 /* VuVector.cpp */; };
 		CE2EB8043032A468003E1F24 /* custompipes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6293032A466003E1F24 /* custompipes.cpp */; };
-		CE2EB8053032A468003E1F24 /* debugmenu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB62A3032A466003E1F24 /* debugmenu.cpp */; };
 		CE2EB8073032A468003E1F24 /* frontendoption.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB62D3032A466003E1F24 /* frontendoption.cpp */; };
-		CE2EB8093032A468003E1F24 /* custompipes_d3d9.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6313032A466003E1F24 /* custompipes_d3d9.cpp */; };
 		CE2EB80A3032A468003E1F24 /* postfx.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6333032A466003E1F24 /* postfx.cpp */; };
-		CE2EB80B3032A468003E1F24 /* screenDroplet.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6363032A466003E1F24 /* screenDroplet.frag */; };
-		CE2EB80C3032A468003E1F24 /* neoGloss_VS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6373032A466003E1F24 /* neoGloss_VS.hlsl */; };
-		CE2EB80D3032A468003E1F24 /* colourfilterVC_PS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6393032A466003E1F24 /* colourfilterVC_PS.cso */; };
-		CE2EB8113032A468003E1F24 /* neoRimSkin_VS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB63D3032A466003E1F24 /* neoRimSkin_VS.cso */; };
-		CE2EB8123032A468003E1F24 /* neoRim_VS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB63E3032A466003E1F24 /* neoRim_VS.cso */; };
-		CE2EB8143032A468003E1F24 /* contrastPS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6403032A466003E1F24 /* contrastPS.cso */; };
-		CE2EB81B3032A468003E1F24 /* neoWorldVC_PS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6473032A466003E1F24 /* neoWorldVC_PS.cso */; };
-		CE2EB8233032A468003E1F24 /* neoVehicle_VS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB64F3032A466003E1F24 /* neoVehicle_VS.cso */; };
-		CE2EB8243032A468003E1F24 /* neoGloss_PS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6503032A466003E1F24 /* neoGloss_PS.cso */; };
-		CE2EB8253032A468003E1F24 /* screenDroplet_PS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6513032A466003E1F24 /* screenDroplet_PS.cso */; };
 		CE2EB8293032A468003E1F24 /* neoVehicle_VS.inc in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6553032A466003E1F24 /* neoVehicle_VS.inc */; };
-		CE2EB82A3032A468003E1F24 /* default_UV2_VS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6563032A466003E1F24 /* default_UV2_VS.cso */; };
 		CE2EB82B3032A468003E1F24 /* simple_frag.inc in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6573032A466003E1F24 /* simple_frag.inc */; };
-		CE2EB82C3032A468003E1F24 /* neoVehicle_PS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6583032A466003E1F24 /* neoVehicle_PS.cso */; };
-		CE2EB82D3032A468003E1F24 /* neoGloss_VS.cso in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6593032A466003E1F24 /* neoGloss_VS.cso */; };
 		CE2EB82E3032A468003E1F24 /* default_UV2_vert.inc in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB65A3032A466003E1F24 /* default_UV2_vert.inc */; };
 		CE2EB82F3032A468003E1F24 /* neoGloss_VS.inc in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB65B3032A466003E1F24 /* neoGloss_VS.inc */; };
 		CE2EB8303032A468003E1F24 /* neoVehicle_PS.inc in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB65C3032A466003E1F24 /* neoVehicle_PS.inc */; };
-		CE2EB8313032A468003E1F24 /* neoRimSkin.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB65D3032A466003E1F24 /* neoRimSkin.vert */; };
-		CE2EB8323032A468003E1F24 /* neoGloss.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB65E3032A466003E1F24 /* neoGloss.vert */; };
-		CE2EB8333032A468003E1F24 /* neoGloss_PS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB65F3032A466003E1F24 /* neoGloss_PS.hlsl */; };
-		CE2EB8343032A468003E1F24 /* simple.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6603032A466003E1F24 /* simple.frag */; };
-		CE2EB8353032A468003E1F24 /* contrast.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6613032A466003E1F24 /* contrast.frag */; };
-		CE2EB8363032A468003E1F24 /* contrastPS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6623032A466003E1F24 /* contrastPS.hlsl */; };
-		CE2EB8373032A468003E1F24 /* make_hlsl.cmd in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6633032A466003E1F24 /* make_hlsl.cmd */; };
-		CE2EB8383032A468003E1F24 /* makeinc_glsl.sh in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6653032A466003E1F24 /* makeinc_glsl.sh */; };
-		CE2EB8393032A468003E1F24 /* neoWorldVC_PS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6663032A466003E1F24 /* neoWorldVC_PS.hlsl */; };
-		CE2EB83A3032A468003E1F24 /* screenDroplet_PS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6673032A466003E1F24 /* screenDroplet_PS.hlsl */; };
-		CE2EB83B3032A468003E1F24 /* im2d.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6683032A466003E1F24 /* im2d.vert */; };
-		CE2EB83C3032A468003E1F24 /* neoRimSkin_VS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6693032A466003E1F24 /* neoRimSkin_VS.hlsl */; };
-		CE2EB83D3032A468003E1F24 /* neoWorldVC.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB66A3032A466003E1F24 /* neoWorldVC.frag */; };
-		CE2EB83E3032A468003E1F24 /* default_UV2.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB66B3032A466003E1F24 /* default_UV2.vert */; };
-		CE2EB83F3032A468003E1F24 /* neoVehicle.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB66C3032A466003E1F24 /* neoVehicle.frag */; };
-		CE2EB8403032A468003E1F24 /* neoRim_VS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB66D3032A466003E1F24 /* neoRim_VS.hlsl */; };
-		CE2EB8413032A468003E1F24 /* neoGloss.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB66E3032A466003E1F24 /* neoGloss.frag */; };
-		CE2EB8423032A468003E1F24 /* default_UV2_VS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB66F3032A466003E1F24 /* default_UV2_VS.hlsl */; };
-		CE2EB8433032A468003E1F24 /* neoRim.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6703032A466003E1F24 /* neoRim.vert */; };
-		CE2EB8443032A468003E1F24 /* neoVehicle.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6713032A466003E1F24 /* neoVehicle.vert */; };
-		CE2EB8453032A468003E1F24 /* neoVehicle_VS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6723032A466003E1F24 /* neoVehicle_VS.hlsl */; };
-		CE2EB8463032A468003E1F24 /* colourfilterVC_PS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6733032A466003E1F24 /* colourfilterVC_PS.hlsl */; };
-		CE2EB8473032A468003E1F24 /* make_glsl.sh in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6753032A466003E1F24 /* make_glsl.sh */; };
-		CE2EB8483032A468003E1F24 /* im2d_UV2.vert in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6763032A466003E1F24 /* im2d_UV2.vert */; };
-		CE2EB8493032A468003E1F24 /* neoVehicle_PS.hlsl in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6773032A466003E1F24 /* neoVehicle_PS.hlsl */; };
-		CE2EB84A3032A468003E1F24 /* makeinc_hlsl.sh in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6783032A466003E1F24 /* makeinc_hlsl.sh */; };
-		CE2EB84B3032A468003E1F24 /* colourfilterVC.frag in Resources */ = {isa = PBXBuildFile; fileRef = CE2EB6793032A466003E1F24 /* colourfilterVC.frag */; };
 		CE2EB84C3032A468003E1F24 /* custompipes_gl.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB67C3032A466003E1F24 /* custompipes_gl.cpp */; };
 		CE2EB84D3032A468003E1F24 /* screendroplets.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB67D3032A466003E1F24 /* screendroplets.cpp */; };
 		CE2EB84E3032A468003E1F24 /* MemoryHeap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB67F3032A466003E1F24 /* MemoryHeap.cpp */; };
@@ -286,7 +242,6 @@
 		CE2EB8603032A468003E1F24 /* SignalHandler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6A93032A466003E1F24 /* SignalHandler.cpp */; };
 		CE2EB8613032A468003E1F24 /* AndroidMain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6AB3032A466003E1F24 /* AndroidMain.cpp */; };
 		CE2EB8623032A468003E1F24 /* crossplatform.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6AC3032A466003E1F24 /* crossplatform.cpp */; };
-		CE2EB8633032A468003E1F24 /* events.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6AD3032A466003E1F24 /* events.cpp */; };
 		CE2EB8643032A468003E1F24 /* glfw.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6AF3032A466003E1F24 /* glfw.cpp */; };
 		CE2EB8653032A468003E1F24 /* sdl2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6B13032A466003E1F24 /* sdl2.cpp */; settings = {COMPILER_FLAGS = "-Dmain=vicecity_engine_main -DSDL_MAIN_HANDLED=1"; }; };
 		CE2EB8663032A468003E1F24 /* eax-util.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB6B63032A466003E1F24 /* eax-util.cpp */; };
@@ -400,6 +355,7 @@
 		CE2EB93C3032E088003E1F24 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE2EB93B3032E087003E1F24 /* IOKit.framework */; };
 		CE2EB93D3032E099003E1F24 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CEB2B4993030BD0B00F7E39E /* AVFoundation.framework */; };
 		CE2EB93E3032E0A1003E1F24 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CEB2B4953030BCF900F7E39E /* AudioToolbox.framework */; };
+		CE474EE5307D54B5000DBB09 /* gui.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE474EE4307D54B5000DBB09 /* gui.cpp */; };
 		CE5284823030838700B63E4B /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = CE5284813030838700B63E4B /* AppDelegate.m */; };
 		CE5284883030838700B63E4B /* ViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = CE5284873030838700B63E4B /* ViewController.mm */; };
 		CE52848B3030838700B63E4B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = CE5284893030838700B63E4B /* Main.storyboard */; };
@@ -529,10 +485,6 @@
 		BECB379E776BA4036087ED28 /* tristrip.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = tristrip.cpp; path = "vicecity-native/vendor/librw/src/tristrip.cpp"; sourceTree = SOURCE_ROOT; };
 		BFE44527FD206A968F9CDD46 /* bmp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = bmp.cpp; path = "vicecity-native/vendor/librw/src/bmp.cpp"; sourceTree = SOURCE_ROOT; };
 		CAE40F139AF02ED8BA10869F /* ps2matfx.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ps2matfx.cpp; path = "vicecity-native/vendor/librw/src/ps2/ps2matfx.cpp"; sourceTree = SOURCE_ROOT; };
-		CE2C7039306843D700C93E42 /* imgui_integration.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = imgui_integration.cpp; sourceTree = "<group>"; };
-		CE2C703A306843D700C93E42 /* imgui_integration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = imgui_integration.h; sourceTree = "<group>"; };
-		CE2C703F3068593C00C93E42 /* JsonParser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = JsonParser.cpp; sourceTree = "<group>"; };
-		CE2C70403068593C00C93E42 /* JsonParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JsonParser.h; sourceTree = "<group>"; };
 		CE2EB1623031CD89003E1F24 /* vicecity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = vicecity.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE2EB1663031EE27003E1F24 /* vicecity.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vicecity.h; sourceTree = "<group>"; };
 		CE2EB1673031F22E003E1F24 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
@@ -793,35 +745,22 @@
 		CE2EB6233032A465003E1F24 /* Vector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Vector.h; sourceTree = "<group>"; };
 		CE2EB6243032A465003E1F24 /* VuVector.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = VuVector.cpp; sourceTree = "<group>"; };
 		CE2EB6253032A465003E1F24 /* Vector2D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Vector2D.h; sourceTree = "<group>"; };
-		CE2EB6273032A466003E1F24 /* debugmenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = debugmenu.h; sourceTree = "<group>"; };
-		CE2EB6283032A466003E1F24 /* arrow.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = arrow.inc; sourceTree = "<group>"; };
 		CE2EB6293032A466003E1F24 /* custompipes.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = custompipes.cpp; sourceTree = "<group>"; };
-		CE2EB62A3032A466003E1F24 /* debugmenu.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = debugmenu.cpp; sourceTree = "<group>"; };
 		CE2EB62C3032A466003E1F24 /* postfx.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = postfx.h; sourceTree = "<group>"; };
 		CE2EB62D3032A466003E1F24 /* frontendoption.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = frontendoption.cpp; sourceTree = "<group>"; };
-		CE2EB62E3032A466003E1F24 /* cursor.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = cursor.inc; sourceTree = "<group>"; };
 		CE2EB6303032A466003E1F24 /* ini.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ini.h; sourceTree = "<group>"; };
-		CE2EB6313032A466003E1F24 /* custompipes_d3d9.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = custompipes_d3d9.cpp; sourceTree = "<group>"; };
 		CE2EB6323032A466003E1F24 /* frontendoption.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = frontendoption.h; sourceTree = "<group>"; };
 		CE2EB6333032A466003E1F24 /* postfx.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = postfx.cpp; sourceTree = "<group>"; };
-		CE2EB6343032A466003E1F24 /* re3_inttypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = re3_inttypes.h; sourceTree = "<group>"; };
-		CE2EB6363032A466003E1F24 /* screenDroplet.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = screenDroplet.frag; sourceTree = "<group>"; };
-		CE2EB6373032A466003E1F24 /* neoGloss_VS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoGloss_VS.hlsl; sourceTree = "<group>"; };
-		CE2EB6393032A466003E1F24 /* colourfilterVC_PS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = colourfilterVC_PS.cso; sourceTree = "<group>"; };
 		CE2EB63A3032A466003E1F24 /* colourfilterVC_frag.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = colourfilterVC_frag.inc; sourceTree = "<group>"; };
 		CE2EB63B3032A466003E1F24 /* screenDroplet_frag.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = screenDroplet_frag.inc; sourceTree = "<group>"; };
 		CE2EB63C3032A466003E1F24 /* colourfilterVC_PS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = colourfilterVC_PS.inc; sourceTree = "<group>"; };
-		CE2EB63D3032A466003E1F24 /* neoRimSkin_VS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoRimSkin_VS.cso; sourceTree = "<group>"; };
-		CE2EB63E3032A466003E1F24 /* neoRim_VS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoRim_VS.cso; sourceTree = "<group>"; };
 		CE2EB63F3032A466003E1F24 /* neoWorldVC_PS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoWorldVC_PS.inc; sourceTree = "<group>"; };
-		CE2EB6403032A466003E1F24 /* contrastPS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = contrastPS.cso; sourceTree = "<group>"; };
 		CE2EB6413032A466003E1F24 /* neoRim_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoRim_vert.inc; sourceTree = "<group>"; };
 		CE2EB6423032A466003E1F24 /* neoRimSkin_VS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoRimSkin_VS.inc; sourceTree = "<group>"; };
 		CE2EB6433032A466003E1F24 /* neoWorldVC_frag.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoWorldVC_frag.inc; sourceTree = "<group>"; };
 		CE2EB6443032A466003E1F24 /* contrastPS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = contrastPS.inc; sourceTree = "<group>"; };
 		CE2EB6453032A466003E1F24 /* neoVehicle_frag.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoVehicle_frag.inc; sourceTree = "<group>"; };
 		CE2EB6463032A466003E1F24 /* neoRimSkin_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoRimSkin_vert.inc; sourceTree = "<group>"; };
-		CE2EB6473032A466003E1F24 /* neoWorldVC_PS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoWorldVC_PS.cso; sourceTree = "<group>"; };
 		CE2EB6483032A466003E1F24 /* neoGloss_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoGloss_vert.inc; sourceTree = "<group>"; };
 		CE2EB6493032A466003E1F24 /* neoRim_VS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoRim_VS.inc; sourceTree = "<group>"; };
 		CE2EB64A3032A466003E1F24 /* neoVehicle_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoVehicle_vert.inc; sourceTree = "<group>"; };
@@ -829,49 +768,14 @@
 		CE2EB64C3032A466003E1F24 /* im2d_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = im2d_vert.inc; sourceTree = "<group>"; };
 		CE2EB64D3032A466003E1F24 /* screenDroplet_PS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = screenDroplet_PS.inc; sourceTree = "<group>"; };
 		CE2EB64E3032A466003E1F24 /* default_UV2_VS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = default_UV2_VS.inc; sourceTree = "<group>"; };
-		CE2EB64F3032A466003E1F24 /* neoVehicle_VS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoVehicle_VS.cso; sourceTree = "<group>"; };
-		CE2EB6503032A466003E1F24 /* neoGloss_PS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoGloss_PS.cso; sourceTree = "<group>"; };
-		CE2EB6513032A466003E1F24 /* screenDroplet_PS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = screenDroplet_PS.cso; sourceTree = "<group>"; };
 		CE2EB6523032A466003E1F24 /* contrast_frag.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = contrast_frag.inc; sourceTree = "<group>"; };
 		CE2EB6533032A466003E1F24 /* im2d_UV2_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = im2d_UV2_vert.inc; sourceTree = "<group>"; };
 		CE2EB6543032A466003E1F24 /* neoGloss_PS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoGloss_PS.inc; sourceTree = "<group>"; };
 		CE2EB6553032A466003E1F24 /* neoVehicle_VS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoVehicle_VS.inc; sourceTree = "<group>"; };
-		CE2EB6563032A466003E1F24 /* default_UV2_VS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = default_UV2_VS.cso; sourceTree = "<group>"; };
 		CE2EB6573032A466003E1F24 /* simple_frag.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = simple_frag.inc; sourceTree = "<group>"; };
-		CE2EB6583032A466003E1F24 /* neoVehicle_PS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoVehicle_PS.cso; sourceTree = "<group>"; };
-		CE2EB6593032A466003E1F24 /* neoGloss_VS.cso */ = {isa = PBXFileReference; lastKnownFileType = file; path = neoGloss_VS.cso; sourceTree = "<group>"; };
 		CE2EB65A3032A466003E1F24 /* default_UV2_vert.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = default_UV2_vert.inc; sourceTree = "<group>"; };
 		CE2EB65B3032A466003E1F24 /* neoGloss_VS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoGloss_VS.inc; sourceTree = "<group>"; };
 		CE2EB65C3032A466003E1F24 /* neoVehicle_PS.inc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.pascal; path = neoVehicle_PS.inc; sourceTree = "<group>"; };
-		CE2EB65D3032A466003E1F24 /* neoRimSkin.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoRimSkin.vert; sourceTree = "<group>"; };
-		CE2EB65E3032A466003E1F24 /* neoGloss.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoGloss.vert; sourceTree = "<group>"; };
-		CE2EB65F3032A466003E1F24 /* neoGloss_PS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoGloss_PS.hlsl; sourceTree = "<group>"; };
-		CE2EB6603032A466003E1F24 /* simple.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = simple.frag; sourceTree = "<group>"; };
-		CE2EB6613032A466003E1F24 /* contrast.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = contrast.frag; sourceTree = "<group>"; };
-		CE2EB6623032A466003E1F24 /* contrastPS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = contrastPS.hlsl; sourceTree = "<group>"; };
-		CE2EB6633032A466003E1F24 /* make_hlsl.cmd */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = make_hlsl.cmd; sourceTree = "<group>"; };
-		CE2EB6643032A466003E1F24 /* standardConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = standardConstants.h; sourceTree = "<group>"; };
-		CE2EB6653032A466003E1F24 /* makeinc_glsl.sh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.sh; path = makeinc_glsl.sh; sourceTree = "<group>"; };
-		CE2EB6663032A466003E1F24 /* neoWorldVC_PS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoWorldVC_PS.hlsl; sourceTree = "<group>"; };
-		CE2EB6673032A466003E1F24 /* screenDroplet_PS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = screenDroplet_PS.hlsl; sourceTree = "<group>"; };
-		CE2EB6683032A466003E1F24 /* im2d.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = im2d.vert; sourceTree = "<group>"; };
-		CE2EB6693032A466003E1F24 /* neoRimSkin_VS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoRimSkin_VS.hlsl; sourceTree = "<group>"; };
-		CE2EB66A3032A466003E1F24 /* neoWorldVC.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoWorldVC.frag; sourceTree = "<group>"; };
-		CE2EB66B3032A466003E1F24 /* default_UV2.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = default_UV2.vert; sourceTree = "<group>"; };
-		CE2EB66C3032A466003E1F24 /* neoVehicle.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoVehicle.frag; sourceTree = "<group>"; };
-		CE2EB66D3032A466003E1F24 /* neoRim_VS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoRim_VS.hlsl; sourceTree = "<group>"; };
-		CE2EB66E3032A466003E1F24 /* neoGloss.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoGloss.frag; sourceTree = "<group>"; };
-		CE2EB66F3032A466003E1F24 /* default_UV2_VS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = default_UV2_VS.hlsl; sourceTree = "<group>"; };
-		CE2EB6703032A466003E1F24 /* neoRim.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoRim.vert; sourceTree = "<group>"; };
-		CE2EB6713032A466003E1F24 /* neoVehicle.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = neoVehicle.vert; sourceTree = "<group>"; };
-		CE2EB6723032A466003E1F24 /* neoVehicle_VS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoVehicle_VS.hlsl; sourceTree = "<group>"; };
-		CE2EB6733032A466003E1F24 /* colourfilterVC_PS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = colourfilterVC_PS.hlsl; sourceTree = "<group>"; };
-		CE2EB6743032A466003E1F24 /* lighting.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = lighting.h; sourceTree = "<group>"; };
-		CE2EB6753032A466003E1F24 /* make_glsl.sh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.sh; path = make_glsl.sh; sourceTree = "<group>"; };
-		CE2EB6763032A466003E1F24 /* im2d_UV2.vert */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = im2d_UV2.vert; sourceTree = "<group>"; };
-		CE2EB6773032A466003E1F24 /* neoVehicle_PS.hlsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = neoVehicle_PS.hlsl; sourceTree = "<group>"; };
-		CE2EB6783032A466003E1F24 /* makeinc_hlsl.sh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.sh; path = makeinc_hlsl.sh; sourceTree = "<group>"; };
-		CE2EB6793032A466003E1F24 /* colourfilterVC.frag */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = colourfilterVC.frag; sourceTree = "<group>"; };
 		CE2EB67A3032A466003E1F24 /* custompipes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = custompipes.h; sourceTree = "<group>"; };
 		CE2EB67B3032A466003E1F24 /* screendroplets.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = screendroplets.h; sourceTree = "<group>"; };
 		CE2EB67C3032A466003E1F24 /* custompipes_gl.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = custompipes_gl.cpp; sourceTree = "<group>"; };
@@ -903,7 +807,6 @@
 		CE2EB6993032A466003E1F24 /* resource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		CE2EB69A3032A466003E1F24 /* gtavc.ico */ = {isa = PBXFileReference; lastKnownFileType = image.ico; path = gtavc.ico; sourceTree = "<group>"; };
 		CE2EB69B3032A466003E1F24 /* win.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = win.h; sourceTree = "<group>"; };
-		CE2EB69C3032A466003E1F24 /* events.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = events.h; sourceTree = "<group>"; };
 		CE2EB69D3032A466003E1F24 /* skeleton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = skeleton.h; sourceTree = "<group>"; };
 		CE2EB69F3032A466003E1F24 /* JavaWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JavaWrapper.h; sourceTree = "<group>"; };
 		CE2EB6A13032A466003E1F24 /* log.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = log.cpp; sourceTree = "<group>"; };
@@ -916,7 +819,6 @@
 		CE2EB6AA3032A466003E1F24 /* SignalHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SignalHandler.h; sourceTree = "<group>"; };
 		CE2EB6AB3032A466003E1F24 /* AndroidMain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = AndroidMain.cpp; sourceTree = "<group>"; };
 		CE2EB6AC3032A466003E1F24 /* crossplatform.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = crossplatform.cpp; sourceTree = "<group>"; };
-		CE2EB6AD3032A466003E1F24 /* events.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = events.cpp; sourceTree = "<group>"; };
 		CE2EB6AF3032A466003E1F24 /* glfw.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = glfw.cpp; sourceTree = "<group>"; };
 		CE2EB6B13032A466003E1F24 /* sdl2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = sdl2.cpp; sourceTree = "<group>"; };
 		CE2EB6B23032A466003E1F24 /* platform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = platform.h; sourceTree = "<group>"; };
@@ -1043,7 +945,6 @@
 		CE2EB7343032A467003E1F24 /* Pager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Pager.cpp; sourceTree = "<group>"; };
 		CE2EB7353032A467003E1F24 /* Messages.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Messages.cpp; sourceTree = "<group>"; };
 		CE2EB7363032A467003E1F24 /* Pager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Pager.h; sourceTree = "<group>"; };
-		CE2EB7383032A467003E1F24 /* Solid.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Solid.h; sourceTree = "<group>"; };
 		CE2EB7393032A467003E1F24 /* Treadable.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Treadable.cpp; sourceTree = "<group>"; };
 		CE2EB73A3032A467003E1F24 /* Building.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Building.cpp; sourceTree = "<group>"; };
 		CE2EB73B3032A467003E1F24 /* Building.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Building.h; sourceTree = "<group>"; };
@@ -1123,6 +1024,8 @@
 		CE2EB9353032E059003E1F24 /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
 		CE2EB9383032E06B003E1F24 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
 		CE2EB93B3032E087003E1F24 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		CE474EE3307D54B5000DBB09 /* gui.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gui.h; sourceTree = "<group>"; };
+		CE474EE4307D54B5000DBB09 /* gui.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = gui.cpp; sourceTree = "<group>"; };
 		CE5284803030838700B63E4B /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		CE5284813030838700B63E4B /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		CE5284863030838700B63E4B /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
@@ -1300,6 +1203,7 @@
 		CE2EB16B3032A3B9003E1F24 /* Engine */ = {
 			isa = PBXGroup;
 			children = (
+				CE474EE2307D54B5000DBB09 /* gui */,
 				CE2EB6F13032A466003E1F24 /* animation */,
 				CE2EB6B33032A466003E1F24 /* audio */,
 				CE2EB7373032A467003E1F24 /* buildings */,
@@ -1652,27 +1556,17 @@
 		CE2EB6263032A466003E1F24 /* extras */ = {
 			isa = PBXGroup;
 			children = (
-				CE2EB6273032A466003E1F24 /* debugmenu.h */,
-				CE2C7039306843D700C93E42 /* imgui_integration.cpp */,
-				CE2C703A306843D700C93E42 /* imgui_integration.h */,
-				CE2EB6283032A466003E1F24 /* arrow.inc */,
 				CE2EB6293032A466003E1F24 /* custompipes.cpp */,
-				CE2EB62A3032A466003E1F24 /* debugmenu.cpp */,
 				A9F000000000000000000001 /* vicecity-native/vendor/librw/skeleton/imgui/imgui.cpp */,
 				A9F000000000000000000002 /* vicecity-native/vendor/librw/skeleton/imgui/imgui_draw.cpp */,
 				A9F000000000000000000003 /* vicecity-native/vendor/librw/skeleton/imgui/imgui_tables.cpp */,
 				A9F000000000000000000004 /* vicecity-native/vendor/librw/skeleton/imgui/imgui_widgets.cpp */,
-				CE2C703F3068593C00C93E42 /* JsonParser.cpp */,
-				CE2C70403068593C00C93E42 /* JsonParser.h */,
 				A9F000000000000000000005 /* vicecity-native/vendor/librw/skeleton/imgui/imgui_impl_rw.cpp */,
 				CE2EB62C3032A466003E1F24 /* postfx.h */,
 				CE2EB62D3032A466003E1F24 /* frontendoption.cpp */,
-				CE2EB62E3032A466003E1F24 /* cursor.inc */,
 				CE2EB6303032A466003E1F24 /* ini.h */,
-				CE2EB6313032A466003E1F24 /* custompipes_d3d9.cpp */,
 				CE2EB6323032A466003E1F24 /* frontendoption.h */,
 				CE2EB6333032A466003E1F24 /* postfx.cpp */,
-				CE2EB6343032A466003E1F24 /* re3_inttypes.h */,
 				CE2EB6353032A466003E1F24 /* shaders */,
 				CE2EB67A3032A466003E1F24 /* custompipes.h */,
 				CE2EB67B3032A466003E1F24 /* screendroplets.h */,
@@ -1686,38 +1580,7 @@
 		CE2EB6353032A466003E1F24 /* shaders */ = {
 			isa = PBXGroup;
 			children = (
-				CE2EB6363032A466003E1F24 /* screenDroplet.frag */,
-				CE2EB6373032A466003E1F24 /* neoGloss_VS.hlsl */,
 				CE2EB6383032A466003E1F24 /* obj */,
-				CE2EB65D3032A466003E1F24 /* neoRimSkin.vert */,
-				CE2EB65E3032A466003E1F24 /* neoGloss.vert */,
-				CE2EB65F3032A466003E1F24 /* neoGloss_PS.hlsl */,
-				CE2EB6603032A466003E1F24 /* simple.frag */,
-				CE2EB6613032A466003E1F24 /* contrast.frag */,
-				CE2EB6623032A466003E1F24 /* contrastPS.hlsl */,
-				CE2EB6633032A466003E1F24 /* make_hlsl.cmd */,
-				CE2EB6643032A466003E1F24 /* standardConstants.h */,
-				CE2EB6653032A466003E1F24 /* makeinc_glsl.sh */,
-				CE2EB6663032A466003E1F24 /* neoWorldVC_PS.hlsl */,
-				CE2EB6673032A466003E1F24 /* screenDroplet_PS.hlsl */,
-				CE2EB6683032A466003E1F24 /* im2d.vert */,
-				CE2EB6693032A466003E1F24 /* neoRimSkin_VS.hlsl */,
-				CE2EB66A3032A466003E1F24 /* neoWorldVC.frag */,
-				CE2EB66B3032A466003E1F24 /* default_UV2.vert */,
-				CE2EB66C3032A466003E1F24 /* neoVehicle.frag */,
-				CE2EB66D3032A466003E1F24 /* neoRim_VS.hlsl */,
-				CE2EB66E3032A466003E1F24 /* neoGloss.frag */,
-				CE2EB66F3032A466003E1F24 /* default_UV2_VS.hlsl */,
-				CE2EB6703032A466003E1F24 /* neoRim.vert */,
-				CE2EB6713032A466003E1F24 /* neoVehicle.vert */,
-				CE2EB6723032A466003E1F24 /* neoVehicle_VS.hlsl */,
-				CE2EB6733032A466003E1F24 /* colourfilterVC_PS.hlsl */,
-				CE2EB6743032A466003E1F24 /* lighting.h */,
-				CE2EB6753032A466003E1F24 /* make_glsl.sh */,
-				CE2EB6763032A466003E1F24 /* im2d_UV2.vert */,
-				CE2EB6773032A466003E1F24 /* neoVehicle_PS.hlsl */,
-				CE2EB6783032A466003E1F24 /* makeinc_hlsl.sh */,
-				CE2EB6793032A466003E1F24 /* colourfilterVC.frag */,
 			);
 			path = shaders;
 			sourceTree = "<group>";
@@ -1725,21 +1588,16 @@
 		CE2EB6383032A466003E1F24 /* obj */ = {
 			isa = PBXGroup;
 			children = (
-				CE2EB6393032A466003E1F24 /* colourfilterVC_PS.cso */,
 				CE2EB63A3032A466003E1F24 /* colourfilterVC_frag.inc */,
 				CE2EB63B3032A466003E1F24 /* screenDroplet_frag.inc */,
 				CE2EB63C3032A466003E1F24 /* colourfilterVC_PS.inc */,
-				CE2EB63D3032A466003E1F24 /* neoRimSkin_VS.cso */,
-				CE2EB63E3032A466003E1F24 /* neoRim_VS.cso */,
 				CE2EB63F3032A466003E1F24 /* neoWorldVC_PS.inc */,
-				CE2EB6403032A466003E1F24 /* contrastPS.cso */,
 				CE2EB6413032A466003E1F24 /* neoRim_vert.inc */,
 				CE2EB6423032A466003E1F24 /* neoRimSkin_VS.inc */,
 				CE2EB6433032A466003E1F24 /* neoWorldVC_frag.inc */,
 				CE2EB6443032A466003E1F24 /* contrastPS.inc */,
 				CE2EB6453032A466003E1F24 /* neoVehicle_frag.inc */,
 				CE2EB6463032A466003E1F24 /* neoRimSkin_vert.inc */,
-				CE2EB6473032A466003E1F24 /* neoWorldVC_PS.cso */,
 				CE2EB6483032A466003E1F24 /* neoGloss_vert.inc */,
 				CE2EB6493032A466003E1F24 /* neoRim_VS.inc */,
 				CE2EB64A3032A466003E1F24 /* neoVehicle_vert.inc */,
@@ -1747,17 +1605,11 @@
 				CE2EB64C3032A466003E1F24 /* im2d_vert.inc */,
 				CE2EB64D3032A466003E1F24 /* screenDroplet_PS.inc */,
 				CE2EB64E3032A466003E1F24 /* default_UV2_VS.inc */,
-				CE2EB64F3032A466003E1F24 /* neoVehicle_VS.cso */,
-				CE2EB6503032A466003E1F24 /* neoGloss_PS.cso */,
-				CE2EB6513032A466003E1F24 /* screenDroplet_PS.cso */,
 				CE2EB6523032A466003E1F24 /* contrast_frag.inc */,
 				CE2EB6533032A466003E1F24 /* im2d_UV2_vert.inc */,
 				CE2EB6543032A466003E1F24 /* neoGloss_PS.inc */,
 				CE2EB6553032A466003E1F24 /* neoVehicle_VS.inc */,
-				CE2EB6563032A466003E1F24 /* default_UV2_VS.cso */,
 				CE2EB6573032A466003E1F24 /* simple_frag.inc */,
-				CE2EB6583032A466003E1F24 /* neoVehicle_PS.cso */,
-				CE2EB6593032A466003E1F24 /* neoGloss_VS.cso */,
 				CE2EB65A3032A466003E1F24 /* default_UV2_vert.inc */,
 				CE2EB65B3032A466003E1F24 /* neoGloss_VS.inc */,
 				CE2EB65C3032A466003E1F24 /* neoVehicle_PS.inc */,
@@ -1799,11 +1651,9 @@
 				CE2EB6943032A466003E1F24 /* skeleton.cpp */,
 				CE2EB6953032A466003E1F24 /* crossplatform.h */,
 				CE2EB6963032A466003E1F24 /* win */,
-				CE2EB69C3032A466003E1F24 /* events.h */,
 				CE2EB69D3032A466003E1F24 /* skeleton.h */,
 				CE2EB69E3032A466003E1F24 /* android */,
 				CE2EB6AC3032A466003E1F24 /* crossplatform.cpp */,
-				CE2EB6AD3032A466003E1F24 /* events.cpp */,
 				CE2EB6AE3032A466003E1F24 /* glfw */,
 				CE2EB6B03032A466003E1F24 /* sdl2 */,
 				CE2EB6B23032A466003E1F24 /* platform.h */,
@@ -2079,7 +1929,6 @@
 		CE2EB7373032A467003E1F24 /* buildings */ = {
 			isa = PBXGroup;
 			children = (
-				CE2EB7383032A467003E1F24 /* Solid.h */,
 				CE2EB7393032A467003E1F24 /* Treadable.cpp */,
 				CE2EB73A3032A467003E1F24 /* Building.cpp */,
 				CE2EB73B3032A467003E1F24 /* Building.h */,
@@ -2173,6 +2022,16 @@
 			);
 			name = control;
 			path = "vicecity-native/src/control";
+			sourceTree = SOURCE_ROOT;
+		};
+		CE474EE2307D54B5000DBB09 /* gui */ = {
+			isa = PBXGroup;
+			children = (
+				CE474EE3307D54B5000DBB09 /* gui.h */,
+				CE474EE4307D54B5000DBB09 /* gui.cpp */,
+			);
+			name = gui;
+			path = "vicecity-native/src/gui";
 			sourceTree = SOURCE_ROOT;
 		};
 		CE5284743030838700B63E4B = {
@@ -2284,51 +2143,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CE2EB83D3032A468003E1F24 /* neoWorldVC.frag in Resources */,
-				CE2EB8413032A468003E1F24 /* neoGloss.frag in Resources */,
-				CE2EB8393032A468003E1F24 /* neoWorldVC_PS.hlsl in Resources */,
-				CE2EB8423032A468003E1F24 /* default_UV2_VS.hlsl in Resources */,
-				CE2EB8433032A468003E1F24 /* neoRim.vert in Resources */,
-				CE2EB8343032A468003E1F24 /* simple.frag in Resources */,
-				CE2EB8463032A468003E1F24 /* colourfilterVC_PS.hlsl in Resources */,
-				CE2EB8383032A468003E1F24 /* makeinc_glsl.sh in Resources */,
-				CE2EB8403032A468003E1F24 /* neoRim_VS.hlsl in Resources */,
-				CE2EB8493032A468003E1F24 /* neoVehicle_PS.hlsl in Resources */,
-				CE2EB82C3032A468003E1F24 /* neoVehicle_PS.cso in Resources */,
-				CE2EB8363032A468003E1F24 /* contrastPS.hlsl in Resources */,
-				CE2EB8483032A468003E1F24 /* im2d_UV2.vert in Resources */,
-				CE2EB80B3032A468003E1F24 /* screenDroplet.frag in Resources */,
-				CE2EB83B3032A468003E1F24 /* im2d.vert in Resources */,
-				CE2EB8253032A468003E1F24 /* screenDroplet_PS.cso in Resources */,
-				CE2EB8333032A468003E1F24 /* neoGloss_PS.hlsl in Resources */,
 				CE2EB85C3032A468003E1F24 /* win.rc in Resources */,
-				CE2EB80C3032A468003E1F24 /* neoGloss_VS.hlsl in Resources */,
-				CE2EB8123032A468003E1F24 /* neoRim_VS.cso in Resources */,
-				CE2EB84A3032A468003E1F24 /* makeinc_hlsl.sh in Resources */,
-				CE2EB82A3032A468003E1F24 /* default_UV2_VS.cso in Resources */,
-				CE2EB8473032A468003E1F24 /* make_glsl.sh in Resources */,
-				CE2EB83E3032A468003E1F24 /* default_UV2.vert in Resources */,
-				CE2EB8243032A468003E1F24 /* neoGloss_PS.cso in Resources */,
 				CE52848D3030838A00B63E4B /* Assets.xcassets in Resources */,
-				CE2EB8143032A468003E1F24 /* contrastPS.cso in Resources */,
-				CE2EB83F3032A468003E1F24 /* neoVehicle.frag in Resources */,
-				CE2EB82D3032A468003E1F24 /* neoGloss_VS.cso in Resources */,
-				CE2EB8373032A468003E1F24 /* make_hlsl.cmd in Resources */,
 				CE52848B3030838700B63E4B /* Main.storyboard in Resources */,
-				CE2EB8313032A468003E1F24 /* neoRimSkin.vert in Resources */,
-				CE2EB8233032A468003E1F24 /* neoVehicle_VS.cso in Resources */,
-				CE2EB84B3032A468003E1F24 /* colourfilterVC.frag in Resources */,
-				CE2EB8353032A468003E1F24 /* contrast.frag in Resources */,
 				CE2EB7C83032A467003E1F24 /* CMakeLists.txt in Resources */,
-				CE2EB83A3032A468003E1F24 /* screenDroplet_PS.hlsl in Resources */,
 				CE2EB85D3032A468003E1F24 /* gtavc.ico in Resources */,
-				CE2EB8113032A468003E1F24 /* neoRimSkin_VS.cso in Resources */,
-				CE2EB81B3032A468003E1F24 /* neoWorldVC_PS.cso in Resources */,
-				CE2EB8443032A468003E1F24 /* neoVehicle.vert in Resources */,
-				CE2EB83C3032A468003E1F24 /* neoRimSkin_VS.hlsl in Resources */,
-				CE2EB8453032A468003E1F24 /* neoVehicle_VS.hlsl in Resources */,
-				CE2EB8323032A468003E1F24 /* neoGloss.vert in Resources */,
-				CE2EB80D3032A468003E1F24 /* colourfilterVC_PS.cso in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2341,7 +2160,6 @@
 			files = (
 				F018D3C7B51A4E2FA19C0011 /* Touch.cpp in Sources */,
 				7099A25B1B736A5E725F3317 /* compat.c in Sources */,
-				CE2C703B306843D700C93E42 /* imgui_integration.cpp in Sources */,
 				CE2EB7CE3032A467003E1F24 /* PedChat.cpp in Sources */,
 				CE2EB89A3032A468003E1F24 /* CarGen.cpp in Sources */,
 				6B15E25AB108D864D8CA32B2 /* dct64.c in Sources */,
@@ -2453,7 +2271,6 @@
 				CE2EB8A53032A468003E1F24 /* WeaponEffects.cpp in Sources */,
 				CE2EB8BE3032A469003E1F24 /* PathFind.cpp in Sources */,
 				CE2EB7D33032A467003E1F24 /* Population.cpp in Sources */,
-				CE2C70413068593C00C93E42 /* JsonParser.cpp in Sources */,
 				CE2EB7AC3032A467003E1F24 /* Range3D.cpp in Sources */,
 				CE2EB7ED3032A467003E1F24 /* MBlur.cpp in Sources */,
 				CE2EB89F3032A468003E1F24 /* Text.cpp in Sources */,
@@ -2488,7 +2305,6 @@
 				CE2EB7DF3032A467003E1F24 /* Shadows.cpp in Sources */,
 				A06E4AFA076FF7F5A52A09EF /* d3d9skin.cpp in Sources */,
 				5C47AFFD2CCC178E88F3ADA1 /* d3d.cpp in Sources */,
-				CE2EB8093032A468003E1F24 /* custompipes_d3d9.cpp in Sources */,
 				CE2EB8613032A468003E1F24 /* AndroidMain.cpp in Sources */,
 				9FB2C34AF6D879520B154B33 /* d3ddevice.cpp in Sources */,
 				CE2EB7973032A467003E1F24 /* Collision.cpp in Sources */,
@@ -2496,6 +2312,7 @@
 				CE2EB1633031D906003E1F24 /* layer3.c in Sources */,
 				CE2EB8303032A468003E1F24 /* neoVehicle_PS.inc in Sources */,
 				09CAECEC400B8BE58D49646A /* d3dimmed.cpp in Sources */,
+				CE474EE5307D54B5000DBB09 /* gui.cpp in Sources */,
 				CE2EB7EB3032A467003E1F24 /* WaterLevel.cpp in Sources */,
 				CE2EB7DB3032A467003E1F24 /* TexList.cpp in Sources */,
 				CE2EB8A73032A468003E1F24 /* BulletInfo.cpp in Sources */,
@@ -2537,7 +2354,6 @@
 				7A86123BC089C1D19C32A661 /* ps2matfx.cpp in Sources */,
 				6A1B71A8DC3ABA8CB60520DC /* ps2raster.cpp in Sources */,
 				CE2EB7BE3032A467003E1F24 /* World.cpp in Sources */,
-				CE2EB8053032A468003E1F24 /* debugmenu.cpp in Sources */,
 				A9F100000000000000000001 /* vicecity-native/vendor/librw/skeleton/imgui/imgui.cpp in Sources */,
 				A9F100000000000000000002 /* vicecity-native/vendor/librw/skeleton/imgui/imgui_draw.cpp in Sources */,
 				A9F100000000000000000003 /* vicecity-native/vendor/librw/skeleton/imgui/imgui_tables.cpp in Sources */,
@@ -2612,7 +2428,6 @@
 				CE2EB8AD3032A468003E1F24 /* ScriptDebug.cpp in Sources */,
 				329A47918877E96A328ACD2C /* png.cpp in Sources */,
 				203CCC306B648C475F94C130 /* prim.cpp in Sources */,
-				CE2EB8633032A468003E1F24 /* events.cpp in Sources */,
 				1440DD74D2B5E7BBA75462E2 /* raster.cpp in Sources */,
 				CE2EB8703032A468003E1F24 /* AudioScriptObject.cpp in Sources */,
 				CE2EB89E3032A468003E1F24 /* Cranes.cpp in Sources */,
@@ -2836,8 +2651,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3RA885K7J6;
 				EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES = "*.nib *.lproj *.gch *.xcode* *.xcassets (*) .DS_Store CVS .svn .git .hg *.pbproj *.pbxproj";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2892,8 +2709,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.bkuzn.revc;
+				PRODUCT_BUNDLE_IDENTIFIER = com.egorkuzn.revc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -2904,8 +2722,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3RA885K7J6;
 				EXCLUDED_RECURSIVE_SEARCH_PATH_SUBDIRECTORIES = "*.nib *.lproj *.gch *.xcode* *.xcassets (*) .DS_Store CVS .svn .git .hg *.pbproj *.pbxproj";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2962,6 +2782,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bkuzn.revc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

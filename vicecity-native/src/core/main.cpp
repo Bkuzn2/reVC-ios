@@ -70,7 +70,6 @@
 #include "MemoryCard.h"
 #include "MemoryHeap.h"
 #include "SceneEdit.h"
-#include "debugmenu.h"
 #include "Clock.h"
 #include "Occlusion.h"
 #include "Ropes.h"
@@ -78,7 +77,7 @@
 #include "custompipes.h"
 #include "screendroplets.h"
 #include "VarConsole.h"
-#include "imgui_integration.h"
+#include "gui.h"
 #ifdef USE_OUR_VERSIONING
 #endif
 
@@ -181,10 +180,6 @@ char version_name[64];
 void GameInit(void);
 void SystemInit(void);
 void TheGame(void);
-
-#ifdef DEBUGMENU
-void DebugMenuPopulate(void);
-#endif
 
 #ifndef FINAL
 bool gbPrintMemoryUsage;
@@ -604,10 +599,6 @@ PreAllocateRwObjects(void)
             {
                 POP_MEMID();
 
-        #ifdef DEBUGMENU
-                DebugMenuInit();
-                DebugMenuPopulate();
-        #endif // !DEBUGMENU
                 ImGuiIntegration_Init();
                 return CGame::InitialiseRenderWare();
             }
@@ -621,9 +612,6 @@ PreAllocateRwObjects(void)
         {
             ImGuiIntegration_Shutdown();
             CGame::ShutdownRenderWare();
-        #ifdef DEBUGMENU
-            DebugMenuShutdown();
-        #endif // !DEBUGMENU
 
             RsRwTerminate();
 
@@ -1136,12 +1124,6 @@ DisplayGameDebugText()
 	static bool bDisplayCheatStr = false; // custom
 
 #ifndef FINAL
-	{
-		SETTWEAKPATH("Debug");
-		TWEAKBOOL(bDisplayPosn);
-		TWEAKBOOL(bDisplayCheatStr);
-	}
-
 	if(gbPrintMemoryUsage)
 		PrintMemoryUsage();
 #endif
@@ -1660,10 +1642,6 @@ Render2dStuff(void)
 	CFont::DrawFonts();
 #ifndef MASTER
 	COcclusion::Render();
-#endif
-
-#ifdef DEBUGMENU
-	//DebugMenuRender();
 #endif
 	POP_RENDERGROUP();
 }

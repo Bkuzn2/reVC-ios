@@ -43,7 +43,6 @@
 #include "Fluff.h"
 #include "Script.h"
 #include "Wanted.h"
-#include "debugmenu.h"
 
 #ifndef GTA_PS2
 #define CHANNEL_PLAYER_VEHICLE_ENGINE m_nActiveSamples
@@ -7918,20 +7917,6 @@ cAudioManager::DebugPlayPedComment(int32 sound)
 
 	m_sPedComments.Add(&pedComment);
 }
-
-#ifdef DEBUGMENU
-uint32 nDebugPlayPedComment = SAMPLEBANK_PED_START;
-
-void DebugMenuPlayPedComment()
-{
-	AudioManager.DebugPlayPedComment(nDebugPlayPedComment);
-}
-
-SETTWEAKPATH("Audio");
-TWEAKUINT32N(nDebugPlayPedComment, SAMPLEBANK_PED_START, SAMPLEBANK_PED_END, 1, "Ped Comment ID");
-TWEAKFUNCN(DebugMenuPlayPedComment, "Play Ped Comment");
-
-#endif
 
 void
 cPedComments::Add(tPedComment *com)

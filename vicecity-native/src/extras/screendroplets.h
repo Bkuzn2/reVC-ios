@@ -1,5 +1,4 @@
-#ifndef __GTA_SCREENDROPLETS_H__
-#define __GTA_SCREENDROPLETS_H__
+#pragma once
 
 #ifdef SCREEN_DROPLETS
 
@@ -77,5 +76,3 @@ public:
 };
 
 #endif
-
-#endif // __GTA_SCREENDROPLETS_H__

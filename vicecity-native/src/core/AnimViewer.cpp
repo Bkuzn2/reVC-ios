@@ -39,7 +39,6 @@
 #include "Shadows.h"
 #include "Radar.h"
 #include "Hud.h"
-#include "debugmenu.h"
 
 int CAnimViewer::animTxdSlot = 0;
 CEntity *CAnimViewer::pTarget = nil;
@@ -268,9 +267,6 @@ CAnimViewer::Update(void)
 	}
 	CPad::UpdatePads();
 	CPad* pad = CPad::GetPad(0);
-#ifdef DEBUGMENU
-	DebugMenuProcess();
-#endif
 
 	CStreaming::UpdateForAnimViewer();
 	CStreaming::RequestModel(modelId, 0);

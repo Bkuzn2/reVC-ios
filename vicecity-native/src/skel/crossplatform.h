@@ -1,13 +1,7 @@
-#ifndef GTA_PS2
-
 #include <time.h>
 #include <limits.h>
 
-#ifdef LIBRW_SDL2
-#include <SDL.h>
-#endif
-
-// This is the common include for platform/renderer specific skeletons(glfw.cpp, win.cpp etc.) and using cross platform things (like Windows directories wrapper, platform specific global arrays etc.) 
+// This is the common include for platform/renderer specific skeletons(glfw.cpp, win.cpp etc.) and using cross platform things (like Windows directories wrapper, platform specific global arrays etc.)
 // Functions that's different on glfw and win but have same signature, should be located on platform.h.
 
 enum eWinVersion
@@ -28,11 +22,11 @@ char *_strdate(char *buf);
 // As long as WITHWINDOWS isn't defined / <Windows.h> isn't included, we only need type definitions so let's include <IntSafe.h>.
 // NOTE: It's perfectly fine to include <Windows.h> here, but it can increase build size and time in *some* conditions, and maybe substantially in future if we'll use crossplatform.h more.
 #ifndef _INC_WINDOWS
-	#ifndef __MWERKS__
-		#include <IntSafe.h>
-	#else
-		#include <Windows.h>
-	#endif
+    #ifndef __MWERKS__
+        #include <IntSafe.h>
+    #else
+        #include <Windows.h>
+    #endif
 #endif
 #if defined RW_D3D9 || defined RWLIBS
 #include "win.h"
@@ -45,17 +39,17 @@ char *strupr(char *str);
 char *strlwr(char *str);
 
 enum {
-	LANG_OTHER,
-	LANG_GERMAN,
-	LANG_FRENCH,
-	LANG_ENGLISH,
-	LANG_ITALIAN,
-	LANG_SPANISH,
+    LANG_OTHER,
+    LANG_GERMAN,
+    LANG_FRENCH,
+    LANG_ENGLISH,
+    LANG_ITALIAN,
+    LANG_SPANISH,
 };
 
 enum {
-	SUBLANG_OTHER,
-	SUBLANG_ENGLISH_AUS
+    SUBLANG_OTHER,
+    SUBLANG_ENGLISH_AUS
 };
 
 extern long _dwOperatingSystemVersion;
@@ -66,20 +60,16 @@ int _caserename(const char *old_filename, const char *new_filename);
 #define caserename _caserename
 #endif
 
-#if defined(RW_GL3)
+#ifdef RW_GL31
 typedef struct
 {
-#if defined(LIBRW_SDL2)
-    SDL_Window* window;
-#else
     GLFWwindow* window;
-#endif
-    RwBool		fullScreen;
-    RwV2d		lastMousePos;
+    RwBool        fullScreen;
+    RwV2d        lastMousePos;
     double      mouseWheel; // glfw doesn't cache it
     bool        cursorIsInWindow;
-    RwInt8      joy1id;
-    RwInt8      joy2id;
+    RwInt8        joy1id;
+    RwInt8        joy2id;
 }
 psGlobalType;
 
@@ -92,6 +82,22 @@ void joysChangeCB(int jid, int event);
 #ifdef DETECT_JOYSTICK_MENU
 extern char gSelectedJoystickName[128];
 #endif
+
+typedef struct
+{
+    SDL_Window* window;
+    RwBool        fullScreen;
+    RwV2d        lastMousePos;
+    RwV2d        lastTouchPos;
+    int      mouseWheel; // glfw doesn't cache it
+    bool        cursorIsInWindow;
+    SDL_Joystick*        joy1;
+    SDL_Joystick*        joy2;
+}
+psGlobalType;
+
+#define PSGLOBAL(var) (((psGlobalType *)(RsGlobal.ps))->var)
+void CapturePad(RwInt32 padID);
 
 enum eGameState
 {
@@ -136,7 +142,14 @@ struct SYSTEMTIME {
 
 void GetLocalTime_CP(SYSTEMTIME* out);
 #define GetLocalTime GetLocalTime_CP
+
+#ifndef ANDROID
 #define OutputDebugString(s) re3_debug("[DBG-2]: %s\n",s)
+#else
+#include <android/log.h>
+#define OutputDebugString(s) __android_log_print(ANDROID_LOG_DEBUG, "DBG-2", "%s\n", s)
+
+#endif
 #endif
 
 // Compatible with Linux/POSIX and MinGW on Windows
@@ -161,7 +174,7 @@ typedef void* HANDLE;
 
 struct WIN32_FIND_DATA {
     char extension[32]; // for searching
-    char folder[MAX_PATH];	// for searching
+    char folder[MAX_PATH];    // for searching
     char cFileName[256]; // because tSkinInfo has it 256
     time_t ftLastWriteTime;
 };
@@ -174,7 +187,6 @@ void GetDateFormat(int, int, SYSTEMTIME*, int, char*, int);
 
 #ifdef __SWITCH__
 
-#ifndef LIBRW_SDL2
 // tweak glfw values for switch to match expected pc bindings
 #ifdef GLFW_GAMEPAD_BUTTON_A
     #undef GLFW_GAMEPAD_BUTTON_A
@@ -195,7 +207,5 @@ void GetDateFormat(int, int, SYSTEMTIME*, int, char*, int);
     #undef GLFW_GAMEPAD_BUTTON_Y
 #endif
 #define GLFW_GAMEPAD_BUTTON_Y 2
-#endif
 
-#endif
 #endif

@@ -12,14 +12,18 @@
 #include <cstdio>
 
 #define IMGUI_INTEGRATION_IMPLEMENTATION
-#include "imgui_integration.h"
+#include "gui.h"
 
 #include "Clock.h"
+#include "Camera.h"
 #include "Frontend.h"
 #include "Pad.h"
+#include "PlayerInfo.h"
 #include "Renderer.h"
 #include "Streaming.h"
 #include "Timer.h"
+#include "TxdStore.h"
+#include "World.h"
 #include "main.h"
 #include "rwcore.h"
 #include "skeleton.h"
@@ -52,7 +56,7 @@ namespace {
     };
 
     rw::Texture *gImGuiFontTexture;
-    rw::RWDEVICE::Im2DVertex *gImGuiVertexBuffer;
+    RwIm2DVertex *gImGuiVertexBuffer;
     uint32 gImGuiIndexBufferSize;
     rw::uint16 *gImGuiIndexBuffer;
     int32 gImGuiVertexBufferSize;
@@ -68,9 +72,9 @@ namespace {
     float gFrameMs;
     double gSessionStartMs;
     ImGuiTiming gTimings[IMGUI_MAX_TIMINGS];
-    ImFont* gCustomFont = nil;
 
     static const int32 kDebugVersionBuild = 1;
+    static const char kNativeBuildText[] = "Native Build: " __DATE__ " " __TIME__;
     static const bool kCollectDebugTimings = false;
 
     float gNetworkLossPercent;
@@ -90,8 +94,8 @@ namespace {
         float totalRamMiB;
         int32 modelsLoaded;
         int32 visibleEntities;
-        int32 drawCalls;
-        int32 triangleCount;
+        uint64_t drawCalls;
+        uint64_t triangleCount;
         float streamedMiB;
         float streamBudgetMiB;
         float glIndexMiB;
@@ -99,6 +103,25 @@ namespace {
     };
 
     DebugStatsCache gDebugStatsCache {};
+
+    struct TextureMemoryEstimate
+    {
+        size_t bytes;
+    };
+
+    static RwTexture*
+    CountTextureMemory(RwTexture *texture, void *data)
+    {
+        TextureMemoryEstimate *estimate = (TextureMemoryEstimate*)data;
+        if(texture == nil || texture->raster == nil)
+            return texture;
+
+        const RwRaster *raster = texture->raster;
+        if(raster->width > 0 && raster->height > 0 && raster->depth > 0)
+            estimate->bytes += (size_t)raster->width * (size_t)raster->height *
+                               (size_t)raster->depth / 8;
+        return texture;
+    }
 
     static float
     BytesToMiB(size_t bytes)
@@ -187,10 +210,110 @@ namespace {
         return nil;
     }
 
+    static ImFont*
+    LoadImGuiFont(void)
+    {
+        ImGuiIO &io = ImGui::GetIO();
+        const char *fontPaths[] = {
+            "/Users/user/reVC/samp/fonts/arial_bold.ttf"
+        };
+
+        for(int32 i = 0; i < ARRAY_SIZE(fontPaths); i++){
+            FILE *fontFile = fopen(fontPaths[i], "rb");
+            if(fontFile == nil){
+                LOGE("Cannot open font file: %s", fontPaths[i]);
+                continue;
+            }
+            fclose(fontFile);
+
+            ImFont *font = io.Fonts->AddFontFromFileTTF(
+                    fontPaths[i], 26.0f, nil, io.Fonts->GetGlyphRangesCyrillic());
+            if(font != nil){
+                LOGD("Loaded font: %s", fontPaths[i]);
+                return font;
+            }
+
+            LOGE("Failed to parse font file: %s", fontPaths[i]);
+        }
+        LOGE("No external font could be loaded; using embedded ImGui font");
+        ImFontConfig fontConfig;
+        fontConfig.SizePixels = 26.0f;
+        fontConfig.GlyphRanges = io.Fonts->GetGlyphRangesCyrillic();
+        return io.Fonts->AddFontDefault(&fontConfig);
+    }
+
     static bool
     IsDebugUiVisible(void)
     {
         return gImGuiOverlayVisible || gImGuiMenuVisible;
+    }
+
+    // ---- Touch widget command queue (filled by CTouch::Draw, drained in RenderFrame) ----
+    enum TouchCmdType { TOUCHCMD_IMAGE, TOUCHCMD_CIRCLE, TOUCHCMD_TEXT };
+    enum { TOUCH_MAX_CMDS = 256 };
+
+    struct TouchCmd
+    {
+        int32 type;
+        void *texture;
+        float p[8];
+        float size;
+        unsigned int col;
+        unsigned int col2;
+        char text[16];
+    };
+
+    TouchCmd gTouchCmds[TOUCH_MAX_CMDS];
+    int32 gTouchCmdCount;
+
+    static TouchCmd*
+    PushTouchCmd(int32 type)
+    {
+        if(!gImGuiInitialized || gTouchCmdCount >= TOUCH_MAX_CMDS)
+            return nil;
+        TouchCmd *cmd = &gTouchCmds[gTouchCmdCount++];
+        memset(cmd, 0, sizeof(*cmd));
+        cmd->type = type;
+        return cmd;
+    }
+
+    static void
+    DrawTouchWidgets(void)
+    {
+        ImDrawList *dl = ImGui::GetBackgroundDrawList();
+        ImFont *font = ImGui::GetFont();
+
+        for(int32 i = 0; i < gTouchCmdCount; i++){
+            const TouchCmd &c = gTouchCmds[i];
+            switch(c.type){
+                case TOUCHCMD_IMAGE:
+                    if(c.texture == nil)
+                        break;
+                    dl->AddImageQuad((ImTextureID)c.texture,
+                                     ImVec2(c.p[0], c.p[1]), ImVec2(c.p[2], c.p[3]),
+                                     ImVec2(c.p[4], c.p[5]), ImVec2(c.p[6], c.p[7]),
+                                     ImVec2(0.0f, 0.0f), ImVec2(1.0f, 0.0f),
+                                     ImVec2(1.0f, 1.0f), ImVec2(0.0f, 1.0f), c.col);
+                    break;
+                case TOUCHCMD_CIRCLE: {
+                    // outer ring = outline colour, inner disc = fill colour (same look as the old polygon ring)
+                    const float r = c.p[2];
+                    dl->AddCircleFilled(ImVec2(c.p[0], c.p[1]), r, c.col2, 32);
+                    dl->AddCircleFilled(ImVec2(c.p[0], c.p[1]), r * 0.82f, c.col, 32);
+                    break;
+                }
+                case TOUCHCMD_TEXT: {
+                    // centred on (p0, p1), with a 1px drop shadow
+                    ImVec2 ts = font->CalcTextSizeA(c.size, FLT_MAX, 0.0f, c.text);
+                    ImVec2 pos(c.p[0] - ts.x * 0.5f, c.p[1] - ts.y * 0.5f);
+                    dl->AddText(font, c.size, ImVec2(pos.x + 1.0f, pos.y + 1.0f),
+                                c.col & 0xFF000000u, c.text);
+                    dl->AddText(font, c.size, pos, c.col, c.text);
+                    break;
+                }
+            }
+        }
+        gTouchCmdCount = 0;
     }
 
     static void
@@ -239,28 +362,6 @@ namespace {
         return true;
     }
 
-    static ImFont*
-    LoadArialFont(void)
-    {
-        ImGuiIO& io = ImGui::GetIO();
-        const char* fontPaths[] = {
-                "/Users/user/reVC/samp/fonts/arial.ttf"
-        };
-
-        for(int32 i = 0; i < ARRAY_SIZE(fontPaths); ++i) {
-            FILE* testFile = fopen(fontPaths[i], "rb");
-            if (!testFile)
-                continue;
-            fclose(testFile);
-
-            ImFont* font = io.Fonts->AddFontFromFileTTF(fontPaths[i], 22.0f, nil, io.Fonts->GetGlyphRangesCyrillic());
-            if(font != nil)
-                return font;
-        }
-
-        return nil;
-    }
-
     static bool
     BeginFrame(void)
     {
@@ -307,7 +408,7 @@ namespace {
             if(gImGuiVertexBuffer != nil)
                 rwFree(gImGuiVertexBuffer);
             gImGuiVertexBufferCapacity = totalVtxCount + 2000;
-            gImGuiVertexBuffer = rwNewT(rw::RWDEVICE::Im2DVertex, gImGuiVertexBufferCapacity, 0);
+            gImGuiVertexBuffer = rwNewT(RwIm2DVertex, gImGuiVertexBufferCapacity, 0);
         }
 
         if(gImGuiIndexBuffer == nil || gImGuiIndexBufferSize < totalIdxCount){
@@ -328,7 +429,7 @@ namespace {
         if(camera == nil)
             return;
 
-        rw::RWDEVICE::Im2DVertex *vertexDst = gImGuiVertexBuffer;
+        RwIm2DVertex *vertexDst = gImGuiVertexBuffer;
         rw::uint16 *indexDst = gImGuiIndexBuffer;
         float recipZ = 1.0f / camera->nearPlane;
 
@@ -417,7 +518,37 @@ namespace {
     }
 
     static void
-    DrawDebugStatsOverlay(void)
+    DrawStatsOverlay(void)
+    {
+        ImGuiWindowFlags flags =
+                ImGuiWindowFlags_NoDecoration |
+                ImGuiWindowFlags_AlwaysAutoResize |
+                ImGuiWindowFlags_NoSavedSettings |
+                ImGuiWindowFlags_NoNav |
+                ImGuiWindowFlags_NoFocusOnAppearing |
+                ImGuiWindowFlags_NoMove |
+                ImGuiWindowFlags_NoInputs;
+
+        ImGui::SetNextWindowPos(ImVec2(16.0f, 16.0f), ImGuiCond_Always);
+        ImGui::SetNextWindowBgAlpha(0.0f);
+
+        if(!ImGui::Begin("ReVC Runtime Stats##overlay", nil, flags)){
+            ImGui::End();
+            return;
+        }
+
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+
+        ImGui::SetWindowFontScale(1.50f);
+        ImGui::Text("FPS: %.1f", gMeasuredFps);
+        ImGui::SetWindowFontScale(1.50f);
+
+        ImGui::PopStyleVar();
+        ImGui::End();
+    }
+
+    static void
+    DrawDebugStatsOverlay2(void)
     {
         ImGuiWindowFlags flags =
                 ImGuiWindowFlags_NoDecoration |
@@ -432,7 +563,7 @@ namespace {
         if(posY < 24.0f)
             posY = 24.0f;
 
-        ImGui::SetNextWindowPos(ImVec2(3.0f, posY), ImGuiCond_Always);
+        ImGui::SetNextWindowPos(ImVec2(3.0f, SCREEN_HEIGHT - 3.0f), ImGuiCond_Always, ImVec2(0.0f, 1.0f));
         ImGui::SetNextWindowBgAlpha(0.0f);
 
         if(!ImGui::Begin("ReVC Debug Stats##overlay", nil, flags)){
@@ -442,7 +573,46 @@ namespace {
 
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
         ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
-        ImGui::SetWindowFontScale(0.55f);
+        ImGui::SetWindowFontScale(0.80f);
+
+        ImGui::TextUnformatted(kNativeBuildText);
+
+        ImGui::PopStyleColor();
+        ImGui::PopStyleVar();
+        ImGui::End();
+    }
+
+    static void
+    DrawDebugStatsOverlay(void)
+    {
+        ImGuiWindowFlags flags =
+                ImGuiWindowFlags_NoDecoration |
+                ImGuiWindowFlags_AlwaysAutoResize |
+                ImGuiWindowFlags_NoSavedSettings |
+                ImGuiWindowFlags_NoNav |
+                ImGuiWindowFlags_NoFocusOnAppearing |
+                ImGuiWindowFlags_NoMove |
+                ImGuiWindowFlags_NoInputs;
+
+        float posY = SCREEN_HEIGHT * 0.56f;
+        if(posY < 480.0f)
+            posY = 480.0f;
+        if(posY > SCREEN_HEIGHT - 220.0f)
+            posY = SCREEN_HEIGHT - 220.0f;
+        if(posY < 24.0f)
+            posY = 24.0f;
+
+        ImGui::SetNextWindowPos(ImVec2(20.0f, posY), ImGuiCond_Always);
+        ImGui::SetNextWindowBgAlpha(0.0f);
+
+        if(!ImGui::Begin("ReVC Debug Stats##overlay", nil, flags)){
+            ImGui::End();
+            return;
+        }
+
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
+        ImGui::SetWindowFontScale(1.15f);
 
         double nowMs = RsTimer();
         if(gDebugStatsCache.updatedMs <= 0.0 || nowMs - gDebugStatsCache.updatedMs >= 500.0) {
@@ -457,8 +627,8 @@ namespace {
             gDebugStatsCache.totalRamMiB = GetTotalRamMiB();
             gDebugStatsCache.modelsLoaded = CountLoadedModels();
             gDebugStatsCache.visibleEntities = CRenderer::GetNoOfVisibleEntities();
-            gDebugStatsCache.drawCalls = CRenderer::GetFrameDrawCalls();
-            gDebugStatsCache.triangleCount = CRenderer::GetFrameTriangleCount();
+            // gDebugStatsCache.drawCalls = CRenderer::GetFrameDrawCalls();
+            // gDebugStatsCache.triangleCount = CRenderer::GetFrameTriangleCount();
             gDebugStatsCache.streamedMiB = BytesToMiB(CStreaming::ms_memoryUsed);
             gDebugStatsCache.streamBudgetMiB = BytesToMiB(CStreaming::ms_memoryAvailable);
             gDebugStatsCache.glIndexMiB = BytesToMiB((size_t)gImGuiIndexBufferSize * sizeof(rw::uint16));
@@ -468,9 +638,8 @@ namespace {
         }
         const int32 bits = (int32)(sizeof(void*) * 8);
 
-        ImGui::Text("FPS: %5.1f | Network: %4.1f%%, %d, %d",
-                   gMeasuredFps,
-                    gNetworkLossPercent, gNetworkChannels, gNetworkPing);
+        ImGui::Text("x64 TEST | FPS: %5.1f",
+                    gMeasuredFps);
 
         ImGui::Text("Calls: %d | Tris: %d | Models: %d | Render: %d",
                     gDebugStatsCache.drawCalls, gDebugStatsCache.triangleCount,
@@ -480,107 +649,12 @@ namespace {
                     gDebugStatsCache.streamedMiB, gDebugStatsCache.streamBudgetMiB,
                     gDebugStatsCache.rssMiB, gDebugStatsCache.totalRamMiB);
 
-        ImGui::Text("Tex: %5.1f/%.1f MB | Session: %02d:%02d:%02d | ios %d [%d]",
+        ImGui::Text("Tex: %5.1f/%.1f MB | Session: %02d:%02d:%02d",
                     gTextureUsedMiB, gTextureBudgetMiB, gDebugStatsCache.sessH,
-                    gDebugStatsCache.sessM, gDebugStatsCache.sessS,
-                    kDebugVersionBuild, bits);
+                    gDebugStatsCache.sessM, gDebugStatsCache.sessS);
 
         ImGui::PopStyleColor();
         ImGui::PopStyleVar();
-        ImGui::End();
-    }
-
-#if SAMP_DEBUG_FORCE_MAP_VISIBILITY
-    static constexpr bool kDrawSaMapDebugOverlay = false;
-
-    static void
-    DrawSaMapDebugOverlay(void)
-    {
-        if(!kDrawSaMapDebugOverlay)
-            return;
-
-        const char *lines[16];
-        const int32 numLines = CStreaming::GetSaMapDebugOverlayLines(lines, 16);
-
-        ImGuiWindowFlags flags =
-                ImGuiWindowFlags_NoDecoration |
-                ImGuiWindowFlags_AlwaysAutoResize |
-                ImGuiWindowFlags_NoSavedSettings |
-                ImGuiWindowFlags_NoNav |
-                ImGuiWindowFlags_NoFocusOnAppearing |
-                ImGuiWindowFlags_NoMove |
-                ImGuiWindowFlags_NoInputs;
-
-        ImGui::SetNextWindowPos(ImVec2(16.0f, 78.0f), ImGuiCond_Always);
-        ImGui::SetNextWindowBgAlpha(0.28f);
-
-        if(!ImGui::Begin("SA Map Debug##overlay", nil, flags)){
-            ImGui::End();
-            return;
-        }
-
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
-        ImGui::SetWindowFontScale(0.82f);
-        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.95f, 0.25f, 1.0f));
-        for(int32 i = 0; i < numLines; i++)
-            ImGui::TextUnformatted(lines[i]);
-        ImGui::PopStyleColor();
-        ImGui::PopStyleVar();
-        ImGui::End();
-    }
-#endif
-
-    static void
-    DrawDebugMenu(void)
-    {
-        ImGui::SetNextWindowPos(ImVec2(SCREEN_WIDTH - 400.0f, 72.0f), ImGuiCond_FirstUseEver);
-        ImGui::SetNextWindowSize(ImVec2(380, 200), ImGuiCond_FirstUseEver);
-
-        if(!ImGui::Begin("Debug Menu", &gImGuiMenuVisible, ImGuiWindowFlags_NoSavedSettings)){
-            ImGui::End();
-            return;
-        }
-
-        if (ImGui::Button("X", ImVec2(44.0f, 44.0f))) {
-            gImGuiMenuVisible = false;
-        }
-
-        ImGui::Separator();
-        ImGui::Spacing();
-        ImGui::TextColored(ImVec4(0.2f, 0.8f, 0.2f, 1.0f), "Debug Menu");
-        ImGui::Spacing();
-        ImGui::Text("Empty menu - add your content here");
-
-        ImGui::End();
-    }
-
-    static void
-    DrawDebugButton(void)
-    {
-        bool isTablet = (SCREEN_WIDTH >= 1024) || ((float)SCREEN_HEIGHT / (float)SCREEN_WIDTH) < 1.6f;
-        float posY = isTablet ? 618.0f : 18.0f;
-
-        ImGui::SetNextWindowPos(ImVec2(SCREEN_WIDTH - 120.0f, posY), ImGuiCond_Always);
-        ImGui::SetNextWindowBgAlpha(0.45f);
-
-        if(!ImGui::Begin("##DebugMenuButton", nil,
-                         ImGuiWindowFlags_NoDecoration |
-                         ImGuiWindowFlags_AlwaysAutoResize |
-                         ImGuiWindowFlags_NoSavedSettings |
-                         ImGuiWindowFlags_NoMove)){
-            ImGui::End();
-            return;
-        }
-
-        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.2f, 0.5f, 0.8f, 0.9f));
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.3f, 0.6f, 0.9f, 1.0f));
-        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.1f, 0.3f, 0.6f, 1.0f));
-
-        if(ImGui::Button("D", ImVec2(80.0f, 80.0f))) {
-            gImGuiMenuVisible = true;
-        }
-
-        ImGui::PopStyleColor(3);
         ImGui::End();
     }
 
@@ -624,14 +698,7 @@ ImGuiIntegration_Init(void)
     io.LogFilename = nil;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
     io.BackendFlags |= ImGuiBackendFlags_RendererHasVtxOffset;
-
-    gCustomFont = LoadArialFont();
-
-    if (gCustomFont != nil) {
-        io.FontDefault = gCustomFont;
-    } else {
-        io.Fonts->AddFontDefault();
-    }
+    io.FontDefault = LoadImGuiFont();
 
     io.FontGlobalScale = CalcUiScale();
 
@@ -663,11 +730,16 @@ ImGuiIntegration_RenderFrame(void)
     if(CPad::GetPad(0)->GetFJustDown(10))
         gImGuiOverlayVisible = !gImGuiOverlayVisible;
 
-    if(!BeginFrame())
+    if(!BeginFrame()){
+        gTouchCmdCount = 0;
         return;
+    }
+
+    DrawTouchWidgets();
 
     if(gImGuiOverlayVisible && gImGuiStatsVisible)
-        DrawDebugStatsOverlay();
+        DrawDebugStatsOverlay2();
+        ///DrawStatsOverlay();
 
     ImGui::Render();
     RenderDrawData(ImGui::GetDrawData());
@@ -713,4 +785,48 @@ ImGuiIntegration_SetTextureStats(float usedMiB, float budgetMiB)
 {
     gTextureUsedMiB = usedMiB;
     gTextureBudgetMiB = budgetMiB;
+}
+
+void
+ImGuiIntegration_TouchReset(void)
+{
+    gTouchCmdCount = 0;
+}
+
+void
+ImGuiIntegration_TouchImage(void *texture, float x1, float y1, float x2, float y2,
+                            float x3, float y3, float x4, float y4, unsigned int col)
+{
+    if(texture == nil)
+        return;
+    TouchCmd *c = PushTouchCmd(TOUCHCMD_IMAGE);
+    if(c == nil)
+        return;
+    c->texture = texture;
+    c->p[0] = x1; c->p[1] = y1; c->p[2] = x2; c->p[3] = y2;
+    c->p[4] = x3; c->p[5] = y3; c->p[6] = x4; c->p[7] = y4;
+    c->col = col;
+}
+
+void
+ImGuiIntegration_TouchCircle(float cx, float cy, float radius, unsigned int fill, unsigned int outline)
+{
+    TouchCmd *c = PushTouchCmd(TOUCHCMD_CIRCLE);
+    if(c == nil)
+        return;
+    c->p[0] = cx; c->p[1] = cy; c->p[2] = radius;
+    c->col = fill;
+    c->col2 = outline;
+}
+
+void
+ImGuiIntegration_TouchText(float cx, float cy, float pixelSize, const char *text, unsigned int col)
+{
+    TouchCmd *c = PushTouchCmd(TOUCHCMD_TEXT);
+    if(c == nil)
+        return;
+    c->p[0] = cx; c->p[1] = cy;
+    c->size = pixelSize;
+    c->col = col;
+    strncpy(c->text, text, sizeof(c->text) - 1);
 }

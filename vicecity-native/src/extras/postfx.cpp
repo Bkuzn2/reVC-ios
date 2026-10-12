@@ -261,7 +261,11 @@ CPostFX::RenderOverlaySniper(RwCamera *cam, int32 r, int32 g, int32 b, int32 a)
 	RwIm2DRenderIndexedPrimitive(rwPRIMTYPETRILIST, Vertex, 4, Index, 6);
 }
 
+#ifdef ANDROID
+float CPostFX::Intensity = ANDROID_DEFAULT_POSTFX_INTENSITY;
+#else
 float CPostFX::Intensity = 1.0f;
+#endif
 
 void
 CPostFX::RenderOverlayShader(RwCamera *cam, int32 r, int32 g, int32 b, int32 a)

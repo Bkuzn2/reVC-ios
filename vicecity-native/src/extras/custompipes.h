@@ -1,5 +1,4 @@
-#ifndef __GTA_CUSTOMPIPES_H__
-#define __GTA_CUSTOMPIPES_H__
+#pragma once
 
 #ifdef LIBRW
 #ifdef EXTENDED_PIPELINES
@@ -144,5 +143,3 @@ void RenderBlendPass(int pass);
 }
 
 #endif
-
-#endif // __GTA_CUSTOMPIPES_H__
