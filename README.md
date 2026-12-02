@@ -1,1 +1,1 @@
-# vicecity-ios
+# reVC-ios
