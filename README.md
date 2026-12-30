@@ -3,6 +3,8 @@
 ## Info
 > GTA VC port on iOS
 
+Based on [mrxenginner/reVC](https://github.com/mrxenginner/reVC), the original reVC code base.
+
 ## Screenshots
 
 <p align="center">
@@ -13,4 +15,4 @@
 ## Authors
 - [**Anton-Arab**](https://github.com/Anton-Arab) — Main author
 - [**Egor Kuzn**](https://github.com/bkuzn2) — Main author
-- [**mrx**](https://github.com/mrxenginner) — Code base
+- [**mrxenginner**](https://github.com/mrxenginner) — Original reVC code base: [mrxenginner/reVC](https://github.com/mrxenginner/reVC)
