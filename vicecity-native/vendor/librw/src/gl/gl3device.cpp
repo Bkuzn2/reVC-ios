@@ -1847,19 +1847,16 @@ startSDL2(void)
 
 		#ifdef __APPLE__
 		#if TARGET_OS_IPHONE
-			// On iOS, create a fullscreen window that fills the entire screen
-			int displayIndex = 0;
-			SDL_DisplayMode displayMode;
-			SDL_GetDesktopDisplayMode(displayIndex, &displayMode);
-			printf("iOS display: %dx%d\n", displayMode.w, displayMode.h);
-			
+			// SDL's UIKit backend determines the drawable size from the device.
+			// Passing a cached display-mode size here can be wrong after an
+			// orientation change and can produce a mismatched GL drawable on iPhone.
+			// Use SDL's standard fullscreen-desktop path and let SDL handle Retina
+			// scaling; the drawable size is queried after the context is current.
 			win = SDL_CreateWindow(
 				glGlobals.winTitle,
-				SDL_WINDOWPOS_UNDEFINED,
-				SDL_WINDOWPOS_UNDEFINED,
-				displayMode.w,
-				displayMode.h,
-				SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN | SDL_WINDOW_BORDERLESS
+				0, 0, 0, 0,
+				SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN |
+				SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_ALLOW_HIGHDPI
 			);
 		#else
 		if(mode->flags & VIDEOMODEEXCLUSIVE) {
