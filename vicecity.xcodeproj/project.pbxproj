@@ -345,6 +345,7 @@
 		CE2EB8C83032A469003E1F24 /* Script3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB7823032A467003E1F24 /* Script3.cpp */; };
 		CE2EB8C93032A469003E1F24 /* Curves.cpp in Sources */ = {isa = PBXBuildFile; fileRef = CE2EB7833032A467003E1F24 /* Curves.cpp */; };
 		CE2EB9303032DCA4003E1F24 /* SDL2.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE2EB92F3032DCA4003E1F24 /* SDL2.xcframework */; };
+		CE2EB9403032DCA4003E1F24 /* SDL2.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = CE2EB92F3032DCA4003E1F24 /* SDL2.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CE2EB9323032E02A003E1F24 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE2EB9313032E02A003E1F24 /* CoreVideo.framework */; };
 		CE2EB9333032E046003E1F24 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CEB2B4A53030BD6300F7E39E /* UIKit.framework */; };
 		CE2EB9343032E050003E1F24 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CEB2B4A33030BD5B00F7E39E /* QuartzCore.framework */; };
@@ -399,6 +400,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				CE2EB9403032DCA4003E1F24 /* SDL2.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
